@@ -119,7 +119,7 @@ export default function CarbonLayoutReflection() {
   ];
 
   return (
-    <div style={{ padding: '2rem' }}>
+    <div className="module-content" style={{ padding: '2rem' }}>
       {/* Header Banner */}
       <div style={{
         padding: '2.5rem 2rem 2rem 2rem',

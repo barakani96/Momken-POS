@@ -7,7 +7,7 @@ import { Add } from '@carbon/icons-react';
 
 export default function PromotionsEngine() {
   return (
-    <div style={{ padding: '2rem' }}>
+    <div className="module-content" style={{ padding: '2rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
         <h1 className="heading-05">Promotions & Bundles Engine</h1>
         <Button renderIcon={Add} iconDescription="Create Rule">Create Rule</Button>

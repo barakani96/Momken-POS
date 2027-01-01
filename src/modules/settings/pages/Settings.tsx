@@ -19,7 +19,7 @@ export default function Settings() {
   const { openCustomizationModal, activeTemplate, activeBranchId, setActiveBranchId, branches } = useReceiptTemplate();
 
   return (
-    <div style={{ padding: '2rem' }}>
+    <div className="module-content" style={{ padding: '2rem' }}>
       <h1 className="heading-05" style={{ marginBottom: '1.5rem' }}>System Settings</h1>
       
       <Tabs>

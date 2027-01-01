@@ -12,6 +12,7 @@ import {
   Grid,
   Column,
 } from '@carbon/react';
+import { useNavigate } from 'react-router-dom';
 
 export interface PageHeaderProps {
   title: string;
@@ -44,6 +45,8 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   children,
   className = '',
 }) => {
+  const navigate = useNavigate();
+
   return (
     <div
       className={`c4p--page-header ${className}`}
@@ -70,6 +73,9 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                   if (crumb.onClick) {
                     e.preventDefault();
                     crumb.onClick();
+                  } else if (crumb.href?.startsWith('#/')) {
+                    e.preventDefault();
+                    navigate(crumb.href.slice(1));
                   }
                 }}
               >

@@ -33,7 +33,7 @@ export default function KitchenDisplaySystem() {
   };
 
   return (
-    <div style={{ padding: '2rem' }}>
+    <div className="module-content" style={{ padding: '2rem' }}>
       <h1 className="heading-05" style={{ marginBottom: '1.5rem' }}>Kitchen Display System (KDS)</h1>
       
       <Grid fullWidth style={{ padding: 0, margin: 0 }}>

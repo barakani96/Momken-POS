@@ -213,7 +213,7 @@ export default function CarbonIBMProductsExplorer() {
         onTabChange={setSelectedTabIndex}
       />
 
-      <div style={{ padding: '2rem' }}>
+      <div className="module-content" style={{ padding: '2rem' }}>
         {/* TAB 0: OVERVIEW & ARCHITECTURE */}
         {selectedTabIndex === 0 && (
           <Stack gap={7}>

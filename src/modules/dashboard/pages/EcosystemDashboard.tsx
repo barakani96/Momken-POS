@@ -13,7 +13,7 @@ import {
 
 export default function EcosystemDashboard() {
   return (
-    <div style={{ padding: '2rem', maxWidth: '1600px', margin: '0 auto' }}>
+    <div className="module-content" style={{ padding: '2rem', maxWidth: '1600px', margin: '0 auto' }}>
       <div style={{ marginBottom: '3rem' }}>
         <h1 className="heading-06" style={{ marginBottom: '1rem' }}>The Momken Ecosystem</h1>
         <p className="body-02" style={{ maxWidth: '800px', color: 'var(--cds-text-secondary)' }}>

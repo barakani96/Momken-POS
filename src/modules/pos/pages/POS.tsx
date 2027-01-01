@@ -474,9 +474,9 @@ export default function POS({ isStandalone = false }: POSProps) {
   };
 
   return (
-    <div style={{
+    <div className={`pos-screen${isStandaloneMode ? ' pos-screen--standalone' : ''}`} style={{
       backgroundColor: 'var(--cds-background, #f8f9fa)',
-      height: isStandaloneMode ? '100vh' : 'calc(100vh - 3rem)',
+      height: isStandaloneMode ? '100dvh' : 'calc(100dvh - 3rem)',
       display: 'flex',
       flexDirection: 'column',
       position: isStandaloneMode ? 'fixed' : 'relative',
@@ -487,7 +487,7 @@ export default function POS({ isStandalone = false }: POSProps) {
       overflow: 'hidden'
     }}>
       {/* Top Header / Standalone Control Bar */}
-      <div style={{
+      <div className="pos-page-header" style={{
         backgroundColor: isStandaloneMode ? 'var(--cds-layer-03, #161616)' : 'var(--cds-layer-01, #ffffff)',
         color: 'var(--cds-text-primary, #161616)',
         borderBottom: '1px solid var(--cds-border-subtle, #e0e0e0)',
@@ -498,7 +498,7 @@ export default function POS({ isStandalone = false }: POSProps) {
         flexShrink: 0
       }}>
         {/* Page Title / Standalone Identity */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div className="pos-page-heading" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <Tag type={isStandaloneMode ? "high-contrast" : "purple"} size="sm">
             {isStandaloneMode ? "STANDALONE TERMINAL #01" : "IBM POS"}
           </Tag>
@@ -512,9 +512,9 @@ export default function POS({ isStandalone = false }: POSProps) {
         </div>
 
         {/* User Pill, Standalone Launcher & Fullscreen Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <div className="pos-page-user" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
           {/* Cashier Badge */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div className="pos-page-cashier" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <div style={{
               width: '28px',
               height: '28px',
@@ -540,7 +540,7 @@ export default function POS({ isStandalone = false }: POSProps) {
           </div>
 
           {/* Standalone Window, Language Switcher & Mode Action Buttons */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div className="pos-page-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Button
               kind="ghost"
               size="sm"
@@ -553,6 +553,7 @@ export default function POS({ isStandalone = false }: POSProps) {
 
             {!isStandaloneMode && (
               <Button
+                className="pos-page-action--desktop"
                 kind="tertiary"
                 size="sm"
                 renderIcon={Screen}
@@ -564,6 +565,7 @@ export default function POS({ isStandalone = false }: POSProps) {
             )}
 
             <Button
+              className="pos-page-action--desktop"
               kind={isStandaloneMode ? "primary" : "secondary"}
               size="sm"
               renderIcon={isStandaloneMode ? Close : Screen}
@@ -584,7 +586,7 @@ export default function POS({ isStandalone = false }: POSProps) {
       </div>
 
       {/* Main Split POS Container using Carbon Grid alignment */}
-      <div style={{
+      <div className="pos-split-layout" style={{
         display: 'grid',
         direction: isRtl ? 'rtl' : 'ltr',
         gridTemplateColumns: 'minmax(320px, 30%) 70%',
@@ -598,7 +600,7 @@ export default function POS({ isStandalone = false }: POSProps) {
         {/* ========================================================================= */}
         {/* LEFT/RIGHT PANEL (Order Cart, Totals, Loyalty, Actions, Numpad & Payment) */}
         {/* ========================================================================= */}
-        <div style={{
+        <div className="pos-cart-panel" style={{
           backgroundColor: 'var(--cds-layer-01, #ffffff)',
           borderInlineEnd: '1px solid var(--cds-border-subtle, #e0e0e0)',
           boxShadow: isRtl ? '-2px 0 8px rgba(0, 0, 0, 0.04)' : '2px 0 8px rgba(0, 0, 0, 0.04)',
@@ -912,6 +914,7 @@ export default function POS({ isStandalone = false }: POSProps) {
 
                 {/* Large Plum Payment Button */}
                 <button
+                  className="pos-payment-button"
                   onClick={() => setIsCheckoutOpen(true)}
                   disabled={cart.length === 0}
                   style={{
@@ -996,7 +999,7 @@ export default function POS({ isStandalone = false }: POSProps) {
         {/* ========================================================================= */}
         {/* RIGHT PANEL: Category Header + Product Cards Grid */}
         {/* ========================================================================= */}
-        <div style={{
+        <div className="pos-catalog-panel" style={{
           display: 'flex',
           flexDirection: 'column',
           backgroundColor: 'var(--cds-background, #f8f9fa)',
@@ -1042,7 +1045,7 @@ export default function POS({ isStandalone = false }: POSProps) {
               ) : (
                 <ChevronRight size={16} style={{ color: 'var(--cds-icon-secondary, #8d8d8d)' }} />
               )}
-              <div style={{ 
+              <div className="pos-category-tabs" style={{
                 display: 'inline-flex', 
                 alignItems: 'center', 
                 gap: '0.375rem',
@@ -1071,7 +1074,7 @@ export default function POS({ isStandalone = false }: POSProps) {
           </div>
 
           {/* Horizontal Scrollable Categories Bar */}
-          <div style={{
+          <div className="pos-product-grid" style={{
             backgroundColor: 'var(--cds-layer-01, #ffffff)',
             borderBottom: '1px solid var(--cds-border-subtle, #e0e0e0)',
             padding: '0.5rem 1.25rem',
@@ -1253,6 +1256,16 @@ export default function POS({ isStandalone = false }: POSProps) {
           </div>
         </div>
 
+      </div>
+
+      <div className="pos-mobile-checkout">
+        <div className="pos-mobile-checkout__total">
+          <span>{t('total')}</span>
+          <strong>$ {total.toFixed(2)}</strong>
+        </div>
+        <Button kind="primary" size="md" disabled={cart.length === 0} onClick={() => setIsCheckoutOpen(true)}>
+          {t('payment')}
+        </Button>
       </div>
 
       {/* Embedded CSS for custom Numpad buttons and product card hover effects */}

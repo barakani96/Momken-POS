@@ -62,7 +62,7 @@ export default function AccountingDashboard() {
         ]}
       />
 
-      <div style={{ padding: '2rem' }}>
+      <div className="module-content" style={{ padding: '2rem' }}>
         <Stack gap={6}>
           {notification && (
             <InlineNotification
